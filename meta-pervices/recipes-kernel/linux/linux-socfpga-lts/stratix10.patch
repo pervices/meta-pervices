@@ -2,7 +2,19 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi
 ===================================================================
 --- linux-socfpga-lts.orig/arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi
 +++ linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi
-@@ -154,7 +154,6 @@
+@@ -82,11 +82,6 @@
+ 				compatible = "intel,stratix10-soc-fpga-mgr";
+ 			};
+ 
+-			fcs: fcs {
+-				compatible = "intel,stratix10-soc-fcs";
+-				platform = "stratix10";
+-			};
+-
+ 			temp_volt: hwmon {
+ 				compatible = "intel,soc64-hwmon";
+ 			};
+@@ -154,7 +149,6 @@
  		f2s_free_clk: f2s-free-clk {
  			#clock-cells = <0>;
  			compatible = "fixed-clock";
@@ -10,7 +22,7 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi
  		};
  
  		osc1: osc1 {
-@@ -386,32 +385,19 @@
+@@ -386,32 +380,19 @@
  				     <0 88 4>,
  				     <0 89 4>;
  			#dma-cells = <1>;
@@ -46,6 +58,15 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10.dtsi
  		};
  
  		smmu: iommu@fa000000 {
+@@ -651,7 +632,7 @@
+ 			reg = <0xff8d2000 0x100>,
+ 			      <0xff900000 0x100000>;
+ 			interrupts = <0 3 4>;
+-			cdns,fifo-depth = <128>;
++			cdns,fifo-depth = <1024>;
+ 			cdns,fifo-width = <4>;
+ 			cdns,trigger-address = <0x00000000>;
+ 			clocks = <&qspi_clk>;
 Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
 ===================================================================
 --- linux-socfpga-lts.orig/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
@@ -82,7 +103,7 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
  	memory@80000000 {
  		device_type = "memory";
  		/* We expect the bootloader to fill in the reg */
-@@ -62,23 +43,34 @@
+@@ -62,23 +43,29 @@
  					     <15 4>;
  			};
  		};
@@ -96,25 +117,20 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
 -			0x7c   0x4   /* I2C1_SCL (IO7-B) PIN31SEL */
 -		>;
 +		s10_hps_bridges: bridge@80000000 {
-+			compatible = "altr,bridge-19.1","simple-bus";	
++			compatible = "altr,bridge-18.1","simple-bus";	
 +			reg =   <0x80000000 0x00008000>;
 +			reg-names = "axi_h2f";
-+			//clocks = <&iopll_0 1 &clk_0 &dp_0_video_pll 3 &iopll_0 0>;
-+			//clock-names = "h2f_axi_clock", "h2f_lw_axi_clock", "f2sdram0_clock", "f2sdram2_clock";
 +			#address-cells = <2>;
 +			#size-cells = <1>;
 +			#clock-cells = <0>;
 +			ranges = <0x00000000 0x00000000 0x80006000 0x00000040>,
 +				 <0x00000000 0x00000040 0x80006040 0x00000008>;
 +
-+			gmii_to_sgmii: phy@0x40 {
++			gmii_to_sgmii: phy@0x000000040 {
 +				compatible = "altr,gmii-to-sgmii-2.0";
 +				reg = <0x00000000 0x00000000 0x00000040>,
 +				      <0x00000000 0x00000040 0x00000008>;
 +				reg-names = "eth_tse_control_port", "gmii_to_sgmii_adapter_avalon_slave";
-+				//clocks = <&sgmii_1_clk_0 &gmac1 1 &sgmii_1_clk_125 &sgmii_1_clk_125>;
-+				//clocks = <&sgmii_1_clk_0 &clkmgr STRATIX10_EMAC1_CLK &sgmii_1_clk_125 &sgmii_1_clk_125>;
-+				//clock-names = "clock_in", "emac_gtx_clk", "tse_pcs_ref_clk_clock_connection", "tse_rx_cdr_refclk";
 +			}; //end phy@0x100000040 (gmii_to_sgmii)	
 +		};
  	};
@@ -131,7 +147,7 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
  };
  
  &gpio1 {
-@@ -89,6 +81,7 @@
+@@ -89,6 +76,7 @@
  	status = "okay";
  	phy-mode = "rgmii";
  	phy-handle = <&phy0>;
@@ -139,12 +155,12 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
  
  	max-frame-size = <9000>;
  
-@@ -115,6 +108,35 @@
+@@ -115,6 +103,28 @@
  	};
  };
  
 +&gmac1 {
-+	compatible = "altr,socfpga-stmmac", "snps,dwmac-3.74a", "snps,dwmac";
++	compatible = "altr,socfpga-stmmac-a10-s10", "snps,dwmac-3.74a", "snps,dwmac";
 +	reg = <0xff802000 0x2000>;
 +	interrupts = <0 91 4>;
 +	interrupt-names = "macirq";
@@ -162,20 +178,13 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
 +	phy-mode = "sgmii";
 +	address-bits = <48>;
 +	max-frame-size = <9000>;
-+	snps,axi-config = <&stmmac_axi_setup>;
 +	status = "okay";
-+
-+	stmmac_axi_setup: stmmac-axi-config {
-+		snps,wr_osr_lmt = <0x0000000f>; /* appended from boardinfo */
-+		snps,rd_osr_lmt = <0x0000000f>; /* appended from boardinfo */
-+		snps,blen = <0 0 0 0 16 0 0>;   /* appended from boardinfo */
-+	};
 +};
 +
  &mmc {
  	status = "okay";
  	cap-sd-highspeed;
-@@ -125,18 +147,27 @@
+@@ -125,18 +135,27 @@
  };
  
  &osc1 {
@@ -204,16 +213,12 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
  &watchdog0 {
  	status = "okay";
  };
-@@ -144,36 +175,128 @@
+@@ -144,36 +163,128 @@
  &i2c1 {
  	status = "okay";
  	clock-frequency = <100000>;
 -	i2c-sda-falling-time-ns = <890>;  /* hcnt */
 -	i2c-scl-falling-time-ns = <890>;  /* lcnt */
--
--	pinctrl-names = "default", "gpio";
--	pinctrl-0 = <&i2c1_pmx_func>;
--	pinctrl-1 = <&i2c1_pmx_func_gpio>;
 +	i2c-sda-hold-time-ns = <100>;
 +	i2c-sda-falling-time-ns = <300>;  /* hcnt */
 +	i2c-scl-falling-time-ns = <300>;  /* lcnt */
@@ -239,6 +244,10 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
 +		#gpio-cells = <2>;
 +	};	
  
+-	pinctrl-names = "default", "gpio";
+-	pinctrl-0 = <&i2c1_pmx_func>;
+-	pinctrl-1 = <&i2c1_pmx_func_gpio>;
+-
 -	scl-gpios = <&portb 6 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
 -	sda-gpios = <&portb 7 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN)>;
 +};
@@ -303,13 +312,13 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
 +			ti,gain = <0x1>;
 +			ti,datarate = <0x4>;
 +		};
-+	};
+ 	};
 +	eeprom0@50 {
 +		compatible = "atmel,24c08";
 +		reg = <0x50>;
 +		pagesize = <0x10>;
 +		address-width = <0x8>;
- 	};
++	};
 +};
  
 -	rtc@68 {
@@ -355,7 +364,7 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
  	};
  };
  
-@@ -182,7 +305,7 @@
+@@ -182,7 +293,7 @@
  	flash@0 {
  		compatible = "micron,mt25qu02g", "jedec,spi-nor";
  		reg = <0>;
@@ -364,7 +373,7 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
  
  		m25p,fast-read;
  		cdns,read-delay = <1>;
-@@ -199,12 +322,7 @@
+@@ -199,12 +310,7 @@
  
  			qspi_boot: partition@0 {
  				label = "Boot and fpga data";
