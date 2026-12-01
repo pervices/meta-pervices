@@ -31,7 +31,6 @@ IMAGE_INSTALL += "\
 	coreutils \
 	filesystem \
 	fpga \
-	mcu \
 	webserver \
 	fsoverlay \
 	cronie \

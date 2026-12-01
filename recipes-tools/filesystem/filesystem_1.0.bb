@@ -139,6 +139,7 @@ do_install_prepend() {
     install -d -m 0755 ${D}${sysconfdir}/udev/rules.d/
     install -d -m 0755 ${D}${sysconfdir}/sysctl.d/
     install -d -m 0755 ${D}${bindir}/
+    install -d -m 0755 ${D}${base_libdir}/mcu/
     install -m 0755 -D ${WORKDIR}/motd ${D}${sysconfdir}/${MACHINE}/
     install -m 0644 -D ${WORKDIR}/issue.net ${D}${sysconfdir}/${MACHINE}/
     install -m 0644 -D ${WORKDIR}/networking.service ${D}${systemd_unitdir}/system/
