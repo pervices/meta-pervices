@@ -21,8 +21,10 @@ SRC_URI = "git://github.com/altera-opensource/intel-rsu.git;protocol=http;branch
            "
 SRCREV = "f6e0f1e15e8e77c0c1150e2df34a13d9a5bd9771"
 
-FILES:${PN} = "/home/root /etc /usr/lib/* /include/*"
-FILES:${PN}-dbg = "/home/root/.debug /etc/.debug"
+LIBRSU_VER = "0"
+
+FILES_${PN} = "/home/root /etc /usr/lib/* /include/*"
+FILES_${PN}-dbg = "/home/root/.debug /etc/.debug"
 
 do_compile () {
     export EXTRA_LDFLAGS="${LDFLAGS}"
