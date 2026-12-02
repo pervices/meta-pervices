@@ -23,7 +23,7 @@ SRCREV = "f6e0f1e15e8e77c0c1150e2df34a13d9a5bd9771"
 
 LIBRSU_VER = "0"
 
-FILES_${PN} = "/home/root /etc /usr/lib/* /include/*"
+FILES_${PN} = "/home/root /etc /usr/bin /usr/lib/* /include/*"
 FILES_${PN}-dbg = "/home/root/.debug /etc/.debug"
 
 do_compile () {
@@ -38,6 +38,7 @@ do_install() {
     export INSTALL_HDR_PATH="${D}/include"
     export INSTALL_BIN_PATH="${D}/home/root"
     export INSTALL_ETC_PATH="${D}/etc"
+    
     install -d ${INSTALL_PATH}
     install -d ${INSTALL_HDR_PATH}
     install -m 0755 lib/librsu.so ${INSTALL_PATH}/librsu.so.${LIBRSU_VER}
