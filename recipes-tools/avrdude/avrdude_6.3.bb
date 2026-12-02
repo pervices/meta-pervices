@@ -11,6 +11,8 @@ SRC_URI = "http://download.savannah.gnu.org/releases/avrdude/avrdude-6.3.tar.gz 
 	   file://fix-stdint.patch \ 
 	  "
 
+MIRRORS += "http://download-mirror.savannah.gnu.org/releases/avrdude/avrdude-6.3.tar.gz"
+
 S = "${WORKDIR}/avrdude-6.3"
 
 SRC_URI[md5sum] = "58bb42049122cf80fe4f4d0ce36d92ee"
