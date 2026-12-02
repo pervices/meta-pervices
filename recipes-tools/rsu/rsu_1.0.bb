@@ -40,12 +40,13 @@ do_install() {
     export INSTALL_ETC_PATH="${D}/etc"
     install -d ${INSTALL_PATH}
     install -d ${INSTALL_HDR_PATH}
-    install -d ${INSTALL_BIN_PATH}
-    install -d ${INSTALL_ETC_PATH}
     install -m 0755 lib/librsu.so ${INSTALL_PATH}/librsu.so.${LIBRSU_VER}
     install -m 0755 include/librsu.h ${INSTALL_HDR_PATH}/librsu.h
     cd ${INSTALL_PATH}
     ln -s librsu.so.${LIBRSU_VER} librsu.so
+
+    install -d ${INSTALL_BIN_PATH}
+    install -d ${INSTALL_ETC_PATH}
     oe_runmake -C ${S}/example install
     install -m 0755 ${S}/etc/qspi.rc ${D}/etc/librsu.rc
     install -m 0755 ${S}/example/rsu_client ${INSTALL_BIN_PATH}/rsu_client
