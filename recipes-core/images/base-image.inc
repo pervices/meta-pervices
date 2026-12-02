@@ -110,7 +110,8 @@ IMAGE_INSTALL += "\
 	portmap \
 	python-core \
 	resolvconf \
-	rsu \
+	rsu-lib \
+	rsu-client \
 	screen \
 	sed \
 	setserial \
