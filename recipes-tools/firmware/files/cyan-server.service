@@ -1,8 +1,8 @@
 [Unit]
 Description=Cyan Server
-Requires=network-online.target post.service
+Requires=network-online.target post.service dev-ttyUSB0.device
 Before=cyan-website.service cyan-website-hdr.service
-After=network-online.target post.service
+After=network-online.target post.service dev-ttyUSB0.device
 
 [Service]
 User=root
