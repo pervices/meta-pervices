@@ -21,9 +21,11 @@ INSANE_SKIP:${PN}-src = "buildpaths"
 COMPATIBLE_MACHINE = "(chestnut|cyan|stratix10_htile)"
 
 do_deploy:append() {
-    if [[ "${MACHINEOVERRIDES}" == *"stratix10"* ]]; then
-        local soc_name="stratix10_htile"
-    fi
+    case "${MACHINEOVERRIDES}" in
+        *"stratix10"*)
+            soc_name="stratix10_htile"
+            ;;
+    esac
     # linux.dtb
     cp ${LINUXDEPLOYDIR}/${LINUX_DTB_FILE} ${B}
     cp ${WORKDIR}/fit_kernel_${soc_name}.its ${B}
