@@ -1,3 +1,6 @@
+# Register the FT4232HPQ with the ftdi_sio driver. Include a systemd device alias we can target in services to know this is done.
+ACTION=="add", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6043", RUN+="/bin/sh -c 'echo 0403 6043 > /sys/bus/usb-serial/drivers/ftdi_sio/new_id'"
+
 SUBSYSTEM=="tty", KERNELS=="1-1.1:1.0", ATTRS{bInterfaceNumber}=="00", ATTRS{interface}=="Quad RS232-HS", SYMLINK+="ttychestnut-rfe-0", GROUP="dev-grp0"
 SUBSYSTEM=="tty", KERNELS=="1-1.1:1.1", ATTRS{bInterfaceNumber}=="01", ATTRS{interface}=="Quad RS232-HS", SYMLINK+="ttychestnut-rfe-1", GROUP="dev-grp0"
 SUBSYSTEM=="tty", KERNELS=="1-1.1:1.2", ATTRS{bInterfaceNumber}=="02", ATTRS{interface}=="Quad RS232-HS", SYMLINK+="ttychestnut-rfe-2", GROUP="dev-grp0"

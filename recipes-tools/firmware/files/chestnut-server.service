@@ -1,7 +1,7 @@
 [Unit]
 Description=Chestnut Server
-Requires=network-online.target post.service
-After=network-online.target post.service
+Requires=network-online.target post.service dev-ttyUSB0.device
+After=network-online.target post.service dev-ttyUSB0.device
 
 [Service]
 User=root
