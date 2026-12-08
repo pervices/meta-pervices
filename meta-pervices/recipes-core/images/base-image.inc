@@ -9,10 +9,13 @@ inherit extrausers
 # REQUIRED
 ##
 IMAGE_INSTALL:append = "\
+    base-files \
     bash \
     busybox \
     dtc \
+    filesystem \
     i2c-tools \
+    init-ifupdown \
     kernel-modules \
     neon \
     vim \
