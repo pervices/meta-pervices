@@ -213,7 +213,7 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
  &watchdog0 {
  	status = "okay";
  };
-@@ -144,36 +165,128 @@
+@@ -144,45 +165,138 @@
  &i2c1 {
  	status = "okay";
  	clock-frequency = <100000>;
@@ -364,7 +364,9 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
  	};
  };
  
-@@ -182,7 +295,7 @@
+ &qspi {
++	cdns,fifo-depth = <1024>;
+ 	status = "okay";
  	flash@0 {
  		compatible = "micron,mt25qu02g", "jedec,spi-nor";
  		reg = <0>;
@@ -373,7 +375,7 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
  
  		m25p,fast-read;
  		cdns,read-delay = <1>;
-@@ -199,12 +312,7 @@
+@@ -199,12 +313,7 @@
  
  			qspi_boot: partition@0 {
  				label = "Boot and fpga data";
@@ -383,7 +385,7 @@ Index: linux-socfpga-lts/arch/arm64/boot/dts/altera/socfpga_stratix10_socdk.dts
 -			root: partition@4200000 {
 -				label = "Root Filesystem - UBIFS";
 -				reg = <0x04200000 0x0BE00000>;
-+				reg = <0x0 0x040000000>;
++				reg = <0x0 0x010000000>;
  			};
  		};
  	};
