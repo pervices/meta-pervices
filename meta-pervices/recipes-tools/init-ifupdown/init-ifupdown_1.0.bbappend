@@ -4,14 +4,14 @@ SRC_URI:append = " file://interfaces-crimson \
         file://networking \
         "
 do_install:append () {
-	install -m 0755 ${WORKDIR}/networking ${D}${sysconfdir}/init.d/networking
+    install -m 0755 ${WORKDIR}/networking ${D}${sysconfdir}/init.d/networking
 }
 
 do_install:append:crimson () {
-	install -m 0644 ${WORKDIR}/interfaces-crimson ${D}${sysconfdir}/network/interfaces
+    install -m 0644 ${WORKDIR}/interfaces-crimson ${D}${sysconfdir}/network/interfaces
 }
 
 # Cyan/chestnut have the same interfaces
 do_install:append:stratix10 () {
-	install -m 0644 ${WORKDIR}/interfaces-cyan ${D}${sysconfdir}/network/interfaces
+    install -m 0644 ${WORKDIR}/interfaces-cyan ${D}${sysconfdir}/network/interfaces
 }

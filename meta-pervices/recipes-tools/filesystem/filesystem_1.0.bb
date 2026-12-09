@@ -131,9 +131,10 @@ SYSTEMD_SERVICE:${PN}:chestnut = "networking.service \
                                   "
 inherit systemd autotools
 
-do_compile()[noexec] = "1"
+do_compile[noexec] = "1"
 
 do_install:prepend() {
+    # Create all common directories and install common files
     install -d -m 0755 ${D}${systemd_unitdir}/system/
     install -d -m 0755 ${D}${sysconfdir}/${MACHINE}/
     install -d -m 0755 ${D}${sysconfdir}/udev/rules.d/
@@ -147,53 +148,39 @@ do_install:prepend() {
     install -m 0644 -D ${WORKDIR}/expand_parti_sd-README.txt ${D}${sysconfdir}/${MACHINE}/
     install -m 0755 -D ${WORKDIR}/expand_parti_sd.sh ${D}${bindir}/
     ln -s /usr/bin/arm-poky-linux-gnueabi-gcc ${D}${bindir}/arm-linux-gnueabihf-gcc
+
+    # Install machine-specific files that share the same paths
+    install -m 0755 -D ${WORKDIR}/${MACHINE}/usr/bin/*.sh ${D}${bindir}
+    install -m 0644 -D ${WORKDIR}/${MACHINE}/lib/systemd/system/*.service ${D}${systemd_unitdir}/system/
+    install -m 0744 -D ${WORKDIR}/${MACHINE}/etc/${MACHINE}/logging ${D}${sysconfdir}/${MACHINE}/
+    install -m 0744 -D ${WORKDIR}/${MACHINE}/etc/${MACHINE}/make-tarball ${D}${sysconfdir}/${MACHINE}/
+    install -m 0744 -D ${WORKDIR}/${MACHINE}/etc/${MACHINE}/sensors ${D}${sysconfdir}/${MACHINE}/
+    install -m 0744 -D ${WORKDIR}/${MACHINE}/etc/${MACHINE}/startup ${D}${sysconfdir}/${MACHINE}/
+    install -m 0744 -D ${WORKDIR}/${MACHINE}/etc/${MACHINE}/fanctl ${D}${sysconfdir}/${MACHINE}/
+    install -m 0644 -D ${WORKDIR}/${MACHINE}/etc/udev/rules.d/* ${D}${sysconfdir}/udev/rules.d/
 }
 
 do_install:crimson() {
-    install -m 0755 -D ${WORKDIR}/crimson/usr/bin/*.sh ${D}${bindir}
-    install -m 0644 -D ${WORKDIR}/crimson/lib/systemd/system/*.service ${D}${systemd_unitdir}/system/
-    install -m 0744 -D ${WORKDIR}/crimson/etc/crimson/logging ${D}${sysconfdir}/crimson/
     install -m 0744 -D ${WORKDIR}/crimson/etc/crimson/package-manager ${D}${sysconfdir}/crimson/
-    install -m 0744 -D ${WORKDIR}/crimson/etc/crimson/make-tarball ${D}${sysconfdir}/crimson/
-    install -m 0744 -D ${WORKDIR}/crimson/etc/crimson/sensors ${D}${sysconfdir}/crimson/
-    install -m 0744 -D ${WORKDIR}/crimson/etc/crimson/startup ${D}${sysconfdir}/crimson/
     install -m 0744 -D ${WORKDIR}/crimson/etc/crimson/crimson-update ${D}${sysconfdir}/crimson/
     install -m 0744 -D ${WORKDIR}/crimson/etc/crimson/crimson-smart-update ${D}${sysconfdir}/crimson/
     install -m 0744 -D ${WORKDIR}/crimson/etc/crimson/crimson-smart-add-address ${D}${sysconfdir}/crimson/
     install -m 0744 -D ${WORKDIR}/crimson/etc/crimson/crimson-smart-update-address ${D}${sysconfdir}/crimson/
-    install -m 0744 -D ${WORKDIR}/crimson/etc/crimson/fanctl ${D}${sysconfdir}/crimson/
-    install -m 0644 -D ${WORKDIR}/crimson/etc/udev/rules.d/* ${D}${sysconfdir}/udev/rules.d/
     install -m 0644 -D ${WORKDIR}/crimson/etc/sdr.conf ${D}${sysconfdir}/
 }
 
 do_install:cyan() {
-    install -m 0755 -D ${WORKDIR}/cyan/usr/bin/*.sh ${D}${bindir}
-    install -m 0644 -D ${WORKDIR}/cyan/lib/systemd/system/*.service ${D}${systemd_unitdir}/system/
-    install -m 0744 -D ${WORKDIR}/cyan/etc/cyan/logging ${D}${sysconfdir}/cyan/
     install -m 0744 -D ${WORKDIR}/cyan/etc/cyan/package-manager ${D}${sysconfdir}/cyan/
-    install -m 0744 -D ${WORKDIR}/cyan/etc/cyan/make-tarball ${D}${sysconfdir}/cyan/
-    install -m 0744 -D ${WORKDIR}/cyan/etc/cyan/sensors ${D}${sysconfdir}/cyan/
     install -m 0744 -D ${WORKDIR}/cyan/etc/cyan/cyan-update ${D}${sysconfdir}/cyan/
-    install -m 0744 -D ${WORKDIR}/cyan/etc/cyan/fanctl ${D}${sysconfdir}/cyan/
     install -m 0644 -D ${WORKDIR}/cyan/etc/cyan/stty.settings ${D}${sysconfdir}/cyan/
     install -m 0744 -D ${WORKDIR}/cyan/etc/cyan/set_baud ${D}${sysconfdir}/cyan/
-    install -m 0744 -D ${WORKDIR}/cyan/etc/cyan/startup ${D}${sysconfdir}/cyan/
-    install -m 0644 -D ${WORKDIR}/cyan/etc/udev/rules.d/* ${D}${sysconfdir}/udev/rules.d/
-	install -m 0744 -D ${WORKDIR}/cyan/usr/bin/cyan-rf-fan-controller ${D}${sysconfdir}/cyan/
-	install -m 0744 -D ${WORKDIR}/cyan/etc/cyan/fpga_fan_script ${D}${sysconfdir}/cyan/
+    install -m 0744 -D ${WORKDIR}/cyan/usr/bin/cyan-rf-fan-controller ${D}${sysconfdir}/cyan/
+    install -m 0744 -D ${WORKDIR}/cyan/etc/cyan/fpga_fan_script ${D}${sysconfdir}/cyan/
 }
 
 do_install:chestnut() {
-    install -m 0755 -D ${WORKDIR}/chestnut/usr/bin/*.sh ${D}${bindir}
-    install -m 0644 -D ${WORKDIR}/chestnut/lib/systemd/system/*.service ${D}${systemd_unitdir}/system/
-    install -m 0744 -D ${WORKDIR}/chestnut/etc/chestnut/logging ${D}${sysconfdir}/chestnut/
-    install -m 0744 -D ${WORKDIR}/chestnut/etc/chestnut/make-tarball ${D}${sysconfdir}/chestnut/
-    install -m 0744 -D ${WORKDIR}/chestnut/etc/chestnut/sensors ${D}${sysconfdir}/chestnut/
-    install -m 0744 -D ${WORKDIR}/chestnut/etc/chestnut/fanctl ${D}${sysconfdir}/chestnut/
     install -m 0644 -D ${WORKDIR}/chestnut/etc/chestnut/stty.settings ${D}${sysconfdir}/chestnut/
     install -m 0744 -D ${WORKDIR}/chestnut/etc/chestnut/set_baud ${D}${sysconfdir}/chestnut/
-    install -m 0744 -D ${WORKDIR}/chestnut/etc/chestnut/startup ${D}${sysconfdir}/chestnut/
-    install -m 0644 -D ${WORKDIR}/chestnut/etc/udev/rules.d/* ${D}${sysconfdir}/udev/rules.d/
-	install -m 0744 -D ${WORKDIR}/chestnut/usr/bin/chestnut-rf-fan-controller ${D}${sysconfdir}/chestnut/
-	install -m 0744 -D ${WORKDIR}/chestnut/etc/chestnut/fpga_fan_script ${D}${sysconfdir}/chestnut/
+    install -m 0744 -D ${WORKDIR}/chestnut/usr/bin/chestnut-rf-fan-controller ${D}${sysconfdir}/chestnut/
+    install -m 0744 -D ${WORKDIR}/chestnut/etc/chestnut/fpga_fan_script ${D}${sysconfdir}/chestnut/
 }
