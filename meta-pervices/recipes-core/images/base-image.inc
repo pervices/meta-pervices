@@ -138,7 +138,7 @@ IMAGE_INSTALL:append:stratix10 = "\
     "
 
 CORE_IMAGE_EXTRA_INSTALL:append = "\
-    ntpdate \
+    ntpd \
     python3-cheetah \
     "
 
