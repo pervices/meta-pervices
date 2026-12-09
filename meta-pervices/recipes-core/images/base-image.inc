@@ -36,7 +36,6 @@ IMAGE_INSTALL:append = "\
     findutils \
     flashrom \
     fpga \
-    fpga-overlay \
     fsoverlay \
     fuse \
     g++ \
