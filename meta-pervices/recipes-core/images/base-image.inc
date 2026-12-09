@@ -52,7 +52,7 @@ IMAGE_INSTALL:append = "\
     i2c-tools \
     init-ifupdown \
     initscripts \
-    iperf \
+    iperf3 \
     iproute2 \
     iptables \
     iputils \
