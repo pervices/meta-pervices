@@ -96,7 +96,7 @@ IMAGE_INSTALL:append = "\
     perl \
     picocom \
     polkit \
-    python-core \
+    python3-core \
     resolvconf \
     rpcbind \
     screen \
