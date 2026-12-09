@@ -84,7 +84,7 @@ IMAGE_INSTALL:append = "\
     ntp-utils \
     nodejs \
     openssh \
-    openssh-msic \
+    openssh-misc \
     openssh-sftp \
     openssh-sftp-server \
     openssl \
