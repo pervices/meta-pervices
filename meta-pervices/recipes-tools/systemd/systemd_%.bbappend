@@ -1,3 +1,4 @@
+PACKAGECONFIG:remove = "resolved nss-resolve"
 
 do_install:append() {
     sed -i 's:#Storage=auto:Storage=volatile:g' ${D}${sysconfdir}/systemd/journald.conf

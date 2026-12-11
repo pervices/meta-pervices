@@ -9,6 +9,7 @@ do_install:append () {
     rm ${D}${localstatedir}/tmp
     install -d -m 1777 ${D}${localstatedir}/tmp
     install -d -m 0755 ${D}${localstatedir}/log
+    install -d -m 0750 ${D}/home/root
     # touch ${D}${localstatedir}/log/lastlog
     # chgrp 43 ${D}${localstatedir}/log/lastlog
     # chmod 0644 ${D}${localstatedir}/log/lastlog

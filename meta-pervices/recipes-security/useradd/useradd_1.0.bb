@@ -31,7 +31,6 @@ do_install () {
     install -d -m 0750 ${D}/home/dev0
     install -d -m 0700 ${D}/home/dev0/.ssh
     install -d -m 0750 ${D}/home/client
-    install -d -m 0750 ${D}/home/root
     install -d -m 0700 ${D}/home/root/.ssh
 
     install -p -m 0640 default.bashrc ${D}/home/dev0/.bashrc
