@@ -15,6 +15,7 @@ IMAGE_INSTALL:append = "\
     base-files \
     base-passwd \
     bash \
+    bc \
     bison \
     boost \
     busybox \
@@ -141,8 +142,12 @@ CORE_IMAGE_EXTRA_INSTALL:append = "\
     python3-cheetah \
     "
 
+# User passwords match their name but useradd expects us to pass the encrypted pw with the salt and algo.
+# Generated using: ``openssl passwd -6 <username>``
+ROOT_PASSWORD = "\$6\$EbqwWVj6EMCRjSSU\$EGh3ZVs9a7adWSQX5TwlMU7M0ahEjUPk27KRzIA78tF83htUr8l8Ws4tOVdJIeikanUyoNaH9pnGLZVqKtZPq1"
+
 EXTRA_USER_PARAMS = "\
-    usermod -P root root; \
+    usermod -p '${ROOT_PASSWORD}' root; \
     usermod -s /bin/bash root; \
     usermod -a -G dev-grp0 dev0; \
     usermod -a -G cli-grp0 client; \

@@ -14,6 +14,6 @@ do_install:append() {
     sed -i 's:#RuntimeMaxFiles=100:RuntimeMaxFiles=100:g' ${D}${sysconfdir}/systemd/journald.conf
     sed -i 's:#DefaultTimeoutStartSec=90:#DefaultTimeoutStartSec=6:g' ${D}${sysconfdir}/systemd/system.conf
     sed -i 's:#DefaultTimeoutStopSec=90:#DefaultTimeoutStopSec=6:g' ${D}${sysconfdir}/systemd/system.conf
-    echo 'TimeoutStartSec=8' >> ${D}${sysconfdir}/systemd/system.conf
-    echo 'TimeoutStopSec=8' >> ${D}${sysconfdir}/systemd/system.conf
+    echo 'DefaultTimeoutStartSec=8' >> ${D}${sysconfdir}/systemd/system.conf
+    echo 'DefaultTimeoutStopSec=8' >> ${D}${sysconfdir}/systemd/system.conf
 }
