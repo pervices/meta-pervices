@@ -17,10 +17,15 @@ PACKAGES:prepend = "${PN}-client "
 
 inherit useradd
 
+# User passwords match their name but useradd expects us to pass the encrypted pw with the salt and algo.
+# Generated using: ``openssl passwd -6 <username>``
+DEV0_PASSWORD = "\$6\$zbqGy5NNf6BsWSA0\$sr9m0R9Oht5xEbtXzl144Ez/sjrbaURpjV3gStDRucF07eGy0H3yE894CDPq.8KI2ziPcEWoj0TXXFDaYc/Zk1"
+CLIENT_PASSWORD = "\$6\$SrBNRAFSXdlhPQZI\$5qKnhOFea0XyMkRtquiqPuodxyw4SjOoJTDQtHOC0YNiC9txg0G2YBpiVrFzlW9r.Ks6ntcH0diEAhgSdvwiW."
+
 USERADD_PACKAGES = "${PN} ${PN}-client"
-USERADD_PARAM:${PN} = "-u 1200 -d /home/dev0 -r -s /bin/bash -P 'dev0' dev0"
+USERADD_PARAM:${PN} = "-u 1200 -d /home/dev0 -r -s /bin/bash -p '${DEV0_PASSWORD}' dev0"
 GROUPADD_PARAM:${PN} = "-g 880 dev-grp0"
-USERADD_PARAM:${PN}-client = "-u 1201 -d /home/client -r -s /bin/bash -P 'client' client"
+USERADD_PARAM:${PN}-client = "-u 1201 -d /home/client -r -s /bin/bash -P '${CLIENT_PASSWORD}' client"
 GROUPADD_PARAM:${PN}-client = "-g 890 cli-grp0"
 
 do_install () {
