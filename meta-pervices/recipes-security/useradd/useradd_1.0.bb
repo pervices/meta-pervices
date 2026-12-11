@@ -3,7 +3,6 @@ AUTHOR = "Shiqi Feng <shiqi.f@pervices.com>"
 SECTION = "common"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM="file://${COMMON_LICENSE_DIR}/BSD-3-Clause;md5=550794465ba0ec5312d6919e203a55f9"
-DEPENDS = ""
 
 SRC_URI = "file://default.bashrc \
         file://default.bash_profile \
@@ -25,7 +24,7 @@ CLIENT_PASSWORD = "\$6\$SrBNRAFSXdlhPQZI\$5qKnhOFea0XyMkRtquiqPuodxyw4SjOoJTDQtH
 USERADD_PACKAGES = "${PN} ${PN}-client"
 USERADD_PARAM:${PN} = "-u 1200 -d /home/dev0 -r -s /bin/bash -p '${DEV0_PASSWORD}' dev0"
 GROUPADD_PARAM:${PN} = "-g 880 dev-grp0"
-USERADD_PARAM:${PN}-client = "-u 1201 -d /home/client -r -s /bin/bash -P '${CLIENT_PASSWORD}' client"
+USERADD_PARAM:${PN}-client = "-u 1201 -d /home/client -r -s /bin/bash -p '${CLIENT_PASSWORD}' client"
 GROUPADD_PARAM:${PN}-client = "-g 890 cli-grp0"
 
 do_install () {
