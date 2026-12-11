@@ -3,7 +3,7 @@ AUTHOR = "Shiqi Feng <shiqi.f@pervices.com>"
 SECTION = "common"
 LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM="file://${COMMON_LICENSE_DIR}/BSD-3-Clause;md5=550794465ba0ec5312d6919e203a55f9"
-DEPENDS = "bash"
+DEPENDS = "bash useradd"
 RDEPENDS:${PN} = "bash"
 
 # We do not include the actual FPGA images here since an update package should provide them.
@@ -42,7 +42,6 @@ do_install:stratix10() {
 
     chown -R root ${D}${base_libdir}/firmware
     chgrp -R 880 ${D}${base_libdir}/firmware
-    
 }
 
 do_deploy() {
