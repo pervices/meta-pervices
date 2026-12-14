@@ -127,6 +127,7 @@ IMAGE_INSTALL:append = "\
     vim \
     vim-vimrc \
     watchdog \
+    webserver \
     wget \
     wireshark \
     zlib \
