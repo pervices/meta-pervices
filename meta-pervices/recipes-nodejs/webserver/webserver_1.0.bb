@@ -39,7 +39,7 @@ SYSTEMD_SERVICE:${PN}:crimson = "crimson-website.service"
 #SYSTEMD_SERVICE:${PN}:cyan = "cyan-website.service"
 #SYSTEMD_SERVICE_${PN} = "cyan-website-hdr.service cyan-hdr.service"
 
-inherit systemd npm-install-global allarch
+inherit systemd npm allarch
 do_install:append() {
     export HDR_BUILD="${@bb.utils.contains('WEBSERVER_HDR_BUILD', '1', '1', '0', d)}"
     install -d -m 0755 ${D}${systemd_unitdir}/system/
