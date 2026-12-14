@@ -16,6 +16,8 @@ SRC_URI:chestnut = "git://github.com/pervices/firmware.git;protocol=https;branch
 
 SRCREV = "master"
 
+S = "${WORKDIR}/git"
+
 inherit systemd
 inherit autotools
 
@@ -35,6 +37,8 @@ do_compile:crimson() {
     :
 }
 
+COMPILE_FLAGS:cyan = "TATE_NRNT"
+COMPILE_FLAGS:chestnut = "LILY"
 # Cyan/Chestnut have the same configure and compilation steps
 do_configure:stratix10() {
     cd ${WORKDIR}/git
@@ -42,8 +46,6 @@ do_configure:stratix10() {
     ./autogen.sh 
 }
 
-COMPILE_FLAGS:cyan = "TATE_NRNT"
-COMPILE_FLAGS:chestnut = "LILY"
 # We don't actually want to include the server here but we do want the tools from the repo.
 # TODO: Should this whole thing just be moved to our update packages completely instead?
 # It would mean bigger update packages but also makes sense that it would update for anything from the firmware repo.
@@ -61,7 +63,7 @@ do_install:crimson() {
     install -m 0644 -D ${WORKDIR}/crimson-server.service ${D}${systemd_unitdir}/system/
 }
 
-do_install:cyan() {
+do_install:stratix10() {
     install -d -m 0755 ${D}${bindir}
     # Install helper tools/scripts
     install -m 0755 -D ${WORKDIR}/git/scripts/tate/gpio_control ${D}${bindir}
