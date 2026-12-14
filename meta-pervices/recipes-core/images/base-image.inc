@@ -35,6 +35,7 @@ IMAGE_INSTALL:append = "\
     file \
     filesystem \
     findutils \
+    firmware \
     flashrom \
     fpga \
     fsoverlay \

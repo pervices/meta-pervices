@@ -1,0 +1,17 @@
+[Unit]
+Description=Cyan Server
+Requires=network-online.target post.service dev-ttyUSB0.device
+Before=cyan-website.service cyan-website-hdr.service
+After=network-online.target post.service dev-ttyUSB0.device
+
+[Service]
+User=root
+Group=dev-grp0
+ExecStart=/usr/bin/server -d
+Type=notify
+Restart=always
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
