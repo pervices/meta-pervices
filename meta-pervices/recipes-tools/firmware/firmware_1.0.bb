@@ -82,11 +82,6 @@ do_install:stratix10() {
     install -m 0644 -D ${WORKDIR}/post.service ${D}${systemd_unitdir}/system/
 }
 
-do_install:append:chestnut() {
-    install -m 0644 -D ${WORKDIR}/chestnut-server.service ${D}/etc/systemd/system/multi-user.target.wants/chestnut-server.service
-    install -m 0644 -D ${WORKDIR}/post.service ${D}/etc/systemd/system/multi-user.target.wants/post.service
-}
-
 do_package_qa() {
     echo "Success"
 }
