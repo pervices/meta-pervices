@@ -9,12 +9,12 @@ COMPATIBLE_MACHINE = '(crimson|cyan)'
 # WEBSERVER_HDR_BUILD = "1" will build the HDR webserver instead of regular
 WEBSERVER_HDR_BUILD ??= "0"
 
-SRC_URI:prepend += "git://github.com/pervices/webserver.git;protocol=https;branch=master \
+SRC_URI:prepend = "git://github.com/pervices/webserver.git;protocol=https;branch=master \
                    "
-SRC_URI:crimson += "file://crimson-website.service \
+SRC_URI:crimson = "file://crimson-website.service \
                     file://crimson-sdr.conf \
                    "
-SRC_URI:cyan += "file://cyan-website.service \
+SRC_URI:cyan = "file://cyan-website.service \
                  file://cyan-sdr.conf \
                 "
 

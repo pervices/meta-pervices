@@ -1,2 +1,2 @@
 require base-image.inc
-IMAGE_INSTALL:remove += "webserver"
+IMAGE_INSTALL:remove:append = " webserver"
