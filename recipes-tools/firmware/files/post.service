@@ -8,6 +8,7 @@ After=network-online.target
 User=root
 Group=dev-grp0
 ExecStart=/usr/bin/pll_check.sh
+ExecStart=/usr/bin/mem rw led1 0x1
 Type=oneshot
 RemainAfterExit=yes
 
