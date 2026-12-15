@@ -14,7 +14,7 @@ SRC_URI = "git://github.com/altera-fpga/intel-rsu.git;protocol=https;branch=mast
           "
 
 PV = "1.0+git${SRCPV}"
-SRCREV = "f6e0f1e15e8e77c0c1150e2df34a13d9a5bd9771"
+SRCREV = "b1e2127ed3a0894a2b12dba01aed5fc5fb7f159b"
 DEPENDS += "zlib rsu-lib"
 
 S = "${WORKDIR}/git"
